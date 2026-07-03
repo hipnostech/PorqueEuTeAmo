@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow: hidden;
+  background: #00080f;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  color: #c8fff4;
+}
+
+.h1text {
+  font-family: "Lilita One", sans-serif;
+  font-weight: 100;
+  font-size: 2rem;
+  font-style: normal;
+}
+
+.webgl {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  outline: none;
+}
+
+h1 {
+  position: absolute;
+  top: 10vh;
+  left: 2.5rem;
+  right: 1rem;
+  text-align: center;
+  font-family: ador-hairline, sans-serif;
+  font-weight: 900;
+  font-size: max(1rem, 3vh);
+  text-shadow:
+    0 0 18px rgba(0, 255, 136, 0.8),
+    0 0 50px rgba(0, 200, 255, 0.5),
+    0 0 90px rgba(100, 0, 255, 0.3);
+}
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.aurora::before {
+  content: '';
+  position: absolute;
+  width: 65%;
+  height: 75%;
+  top: 10%;
+  left: 0%;
+  background: linear-gradient(160deg,
+    rgba(0, 255, 136, 0.13) 0%,
+    rgba(0, 220, 255, 0.09) 45%,
+    transparent 75%
+  );
+  border-radius: 50%;
+  filter: blur(45px);
+  animation: aurora-a 13s ease-in-out infinite alternate;
+}
+
+.aurora::after {
+  content: '';
+  position: absolute;
+  width: 55%;
+  height: 65%;
+  top: 18%;
+  right: 0%;
+  background: linear-gradient(200deg,
+    rgba(120, 0, 255, 0.11) 0%,
+    rgba(0, 160, 255, 0.09) 45%,
+    transparent 75%
+  );
+  border-radius: 50%;
+  filter: blur(55px);
+  animation: aurora-b 17s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-a {
+  0%   { transform: translate(0, 0)      scale(1);   opacity: 0.8; }
+  50%  { transform: translate(6%, -12%)  scale(1.15); opacity: 1; }
+  100% { transform: translate(-6%, 8%)   scale(0.9);  opacity: 0.7; }
+}
+
+@keyframes aurora-b {
+  0%   { transform: translate(0, 0)      scale(1);   opacity: 0.7; }
+  50%  { transform: translate(-9%, 6%)   scale(1.2);  opacity: 0.95; }
+  100% { transform: translate(6%, -9%)   scale(1.05); opacity: 0.8; }
+}
+
+button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  height: 12vh;
+  width: 12vh;
+  transform: translateY(2vh);
+  right: 0;
+  margin: auto;
+  -webkit-appearance: none;
+  background: transparent;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+svg {
+  width: 3.5vh;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: max(0.85rem, 4vw);
+    top: 6vh;
+    left: 1rem;
+    right: 1rem;
+  }
+
+  button {
+    height: 16vh;
+    width: 16vh;
+    min-height: 64px;
+    min-width: 64px;
+  }
+
+  svg {
+    width: 6vw;
+    min-width: 24px;
+  }
+}
